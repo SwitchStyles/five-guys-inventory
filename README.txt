@@ -1,6 +1,6 @@
 Inventory Calculator
 
-> **AI disclosure.** I used AI coding tools to help write the inventory app. I tested the app on my iPhone.
+> **AI disclosure** I used AI coding tools to help write the inventory app. I tested the app on my iPhone.
 
 **A dedicated Five Guys Inventory Calculator, optimized specifically for iPhone.** 
 
