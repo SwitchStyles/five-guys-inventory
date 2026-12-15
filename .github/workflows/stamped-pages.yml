@@ -12,6 +12,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   deploy:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -22,7 +23,7 @@ jobs:
       - name: Stamp static assets
         run: |
           mkdir -p _site
-          cp index.html sw.js manifest.json icon-192.png icon-512.png icon-180.png _site/
+          cp index.html sw.js manifest.json icon-192.png icon-512.png _site/
           python3 - <<'PY'
           import os, pathlib, datetime, re
           sha=os.environ['GITHUB_SHA']
