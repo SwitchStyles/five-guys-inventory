@@ -43,12 +43,17 @@ jobs:
       - name: Verify live stamped assets
         run: |
           for i in $(seq 1 12); do
-            if curl -fsS "https://switchstyles.github.io/five-guys-inventory/" -o /tmp/root.html &&
-               curl -fsS "https://switchstyles.github.io/five-guys-inventory/index.html" -o /tmp/index.html &&
-               curl -fsS "https://switchstyles.github.io/five-guys-inventory/sw.js" -o /tmp/sw.js &&
+            if curl -fsS "https://switchstyles.github.io/five-guys-inventory/?build=$GITHUB_SHA" -o /tmp/root.html &&
+               curl -fsS "https://switchstyles.github.io/five-guys-inventory/index.html?build=$GITHUB_SHA" -o /tmp/index.html &&
+               curl -fsS "https://switchstyles.github.io/five-guys-inventory/sw.js?build=$GITHUB_SHA" -o /tmp/sw.js &&
                grep -Fq "data-build=\"$GITHUB_SHA\"" /tmp/root.html &&
                grep -Fq "data-build=\"$GITHUB_SHA\"" /tmp/index.html &&
-               grep -Fq "$GITHUB_SHA" /tmp/sw.js; then exit 0; fi
+               grep -Fq "fg-inventory-cache-v2.0.0-$GITHUB_SHA" /tmp/sw.js &&
+               grep -Fq "Version 2.0.0" /tmp/index.html; then
+              echo "Verified root, index.html and service worker for $GITHUB_SHA (v2.0.0)"
+              grep -oE 'data-built="[^"]+"' /tmp/index.html
+              exit 0
+            fi
             sleep 10
           done
           exit 1
