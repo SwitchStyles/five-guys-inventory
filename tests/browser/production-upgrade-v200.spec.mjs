@@ -27,7 +27,7 @@ test('actual v2.0.1 production upgrade preserves working data and enables multi-
  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
  await expect(page.locator('#buildFooter')).toHaveAttribute('data-build','65eac5025d3c491ad6db61555dddbafa2b33e88b');
  await page.evaluate(()=>{state.selected=0;state.entries[0].weight='23.9';state.entries[1].tare=9.4;state.entries[32].boxType='without';state.entries[32].lidTare=4.75;state.history=[{date:'2026-12-14',report:'Synthetic prior release'}];save();render()});
- await page.locator('#appearance').selectOption('dark');
+ if(await page.locator('html').getAttribute('data-theme')!=='dark')await page.locator('#themeToggle').click();await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
  const before=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
  await expect(page.locator('#result')).toHaveText('252 EA');
  expect((await request.post(root+'__upgrade',{ignoreHTTPSErrors:true})).ok()).toBe(true);
